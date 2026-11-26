@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://uniquehandicrafts.in"),
   title: {
     default: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
-    template: "%s | Unique Timber & Handicraft",
+    template: "%s",
   },
   description: "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India. Enquire about products and custom requirements.",
   alternates: {
