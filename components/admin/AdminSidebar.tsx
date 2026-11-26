@@ -11,7 +11,6 @@ import {
   ClipboardList,
   Users,
   MessageSquare,
-  Eye,
   Receipt,
   ExternalLink,
   LogOut,
@@ -46,7 +45,6 @@ export default function AdminSidebar({
       badge: unreadMessages,
     },
     { href: "/admin/customers", label: "Customers", icon: <Users size={18} /> },
-    { href: "/admin/visitors", label: "Visitors", icon: <Eye size={18} /> },
   ];
 
   return (

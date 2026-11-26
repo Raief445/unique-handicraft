@@ -965,8 +965,8 @@ export default function InvoiceCreateForm({
             background: submitting
               ? "#666"
               : isTestBill
-              ? "#D97706"
-              : "#1A1A1A",
+                ? "#D97706"
+                : "#1A1A1A",
             color: "#ffffff",
             border: "none",
             borderRadius: "6px",
@@ -980,8 +980,8 @@ export default function InvoiceCreateForm({
           {submitting
             ? "Issuing..."
             : isTestBill
-            ? "🧪 Create Test Bill (Sandbox) →"
-            : "Issue & View Document →"}
+              ? "🧪 Create Test Bill (Sandbox) →"
+              : "Issue & View Document →"}
         </button>
       </div>
     </form>
