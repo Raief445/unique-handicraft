@@ -52,7 +52,7 @@ export async function generateMetadata({
   const canonicalUrl = `${SITE_ORIGIN}/collections/${config.primarySlug}`;
 
   return {
-    title: config.title,
+    title: { absolute: config.title },
     description: config.metaDescription,
     alternates: {
       canonical: canonicalUrl,

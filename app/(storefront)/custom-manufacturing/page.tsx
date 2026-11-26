@@ -3,7 +3,9 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Custom Furniture Manufacturer India & Jodhpur | Unique Timber & Handicraft",
+  title: {
+    absolute: "Custom Furniture Manufacturer India & Jodhpur | Unique Timber & Handicraft",
+  },
   description:
     "Bespoke custom wood manufacturing and timber fabrication in Jodhpur, India. Serving retailers, wholesalers, interior designers, and hospitality projects with made-to-order furniture.",
   alternates: {

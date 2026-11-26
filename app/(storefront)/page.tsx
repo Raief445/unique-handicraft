@@ -12,7 +12,9 @@ import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+  title: {
+    absolute: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+  },
   description:
     "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India. Enquire about products and custom requirements.",
   alternates: {
