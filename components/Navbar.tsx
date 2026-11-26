@@ -9,7 +9,7 @@ import { useEnquiryCart } from "./EnquiryCartContext";
 import styles from "./Navbar.module.css";
 import { useState } from "react";
 
-export default function Navbar({ categories = [] }: { categories?: { id: string, name: string }[] }) {
+export default function Navbar({ categories = [] }: { categories?: { id: string, name: string, slug?: string }[] }) {
   const { data: session } = useSession();
   const isAdmin = (session?.user as any)?.role === "ADMIN";
   const { itemCount, openCart } = useEnquiryCart();
@@ -32,14 +32,14 @@ export default function Navbar({ categories = [] }: { categories?: { id: string,
             onMouseEnter={() => setDropdownOpen(true)}
             onMouseLeave={() => setDropdownOpen(false)}
           >
-            <Link href="/products" className={`${styles.dropdownTrigger} ${pathname.startsWith("/products") ? styles.active : ""}`}>
+            <Link href="/products" className={`${styles.dropdownTrigger} ${pathname.startsWith("/products") || pathname.startsWith("/collections") ? styles.active : ""}`}>
               Products <ChevronDown size={14} className={styles.dropdownIcon} />
             </Link>
             {dropdownOpen && (
               <div className={styles.dropdownMenu}>
                 <Link href="/products" className={styles.dropdownItem}>All Products</Link>
                 {categories.map(cat => (
-                  <Link key={cat.id} href={`/products?category=${cat.id}`} className={styles.dropdownItem}>
+                  <Link key={cat.id} href={cat.slug ? `/collections/${cat.slug}` : `/products?category=${cat.id}`} className={styles.dropdownItem}>
                     {cat.name}
                   </Link>
                 ))}
@@ -49,16 +49,11 @@ export default function Navbar({ categories = [] }: { categories?: { id: string,
           <Link href="/about" className={pathname === "/about" ? styles.active : ""}>About</Link>
           <Link href="/capabilities" className={pathname === "/capabilities" ? styles.active : ""}>Capabilities</Link>
           <Link href="/custom-manufacturing" className={pathname === "/custom-manufacturing" ? styles.active : ""}>Custom Manufacturing</Link>
+          <Link href="/international-b2b-furniture-enquiries" className={pathname === "/international-b2b-furniture-enquiries" ? styles.active : ""}>International Sourcing</Link>
           <Link href="/contact" className={pathname === "/contact" ? styles.active : ""}>Contact</Link>
           {isAdmin && <Link href="/admin" className={`${styles.adminLink} ${pathname.startsWith("/admin") ? styles.active : ""}`}>Admin Panel</Link>}
         </nav>
         <div className={styles.actions}>
-          {pathname === "/products" && (
-            <button className={styles.actionLink} aria-label="Search">
-              <Search size={18} strokeWidth={1.5} />
-              <span>Search</span>
-            </button>
-          )}
           <button onClick={openCart} className={styles.cartIcon} aria-label="Enquiry Cart">
             <div className={styles.iconWrapper}>
               <ShoppingBag size={18} strokeWidth={1.5} />
@@ -82,7 +77,7 @@ export default function Navbar({ categories = [] }: { categories?: { id: string,
               <div className={styles.mobileDropdownList}>
                 <Link href="/products" onClick={() => setMobileMenuOpen(false)}>All Products</Link>
                 {categories.map(cat => (
-                  <Link key={cat.id} href={`/products?category=${cat.id}`} onClick={() => setMobileMenuOpen(false)}>
+                  <Link key={cat.id} href={cat.slug ? `/collections/${cat.slug}` : `/products?category=${cat.id}`} onClick={() => setMobileMenuOpen(false)}>
                     - {cat.name}
                   </Link>
                 ))}
@@ -91,6 +86,7 @@ export default function Navbar({ categories = [] }: { categories?: { id: string,
             <Link href="/about" onClick={() => setMobileMenuOpen(false)}>About</Link>
             <Link href="/capabilities" onClick={() => setMobileMenuOpen(false)}>Capabilities</Link>
             <Link href="/custom-manufacturing" onClick={() => setMobileMenuOpen(false)}>Custom Manufacturing</Link>
+            <Link href="/international-b2b-furniture-enquiries" onClick={() => setMobileMenuOpen(false)}>International Sourcing</Link>
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
             {isAdmin && <Link href="/admin" className={styles.adminLink} onClick={() => setMobileMenuOpen(false)}>Admin Panel</Link>}
           </nav>

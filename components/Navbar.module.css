@@ -4,7 +4,6 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  animation: slideDown 0.5s ease-out;
   transition: background-color var(--transition-normal);
 }
 
@@ -37,7 +36,7 @@
 
 .navLinks {
   display: flex;
-  gap: 2.5rem;
+  gap: 1.75rem;
 }
 
 .navLinks a {

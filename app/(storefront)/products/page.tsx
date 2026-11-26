@@ -5,10 +5,35 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "The Collection | Premium Handcrafted Furniture",
-  description: "Explore our collection of premium handcrafted wooden furniture and handicrafts. Unique Timber & Handicraft is a Jodhpur-based manufacturer and wholesale supplier.",
+  title: "Handcrafted Wooden Furniture Collection | Unique Timber & Handicraft Jodhpur",
+  description:
+    "Explore our complete catalogue of solid wood furniture handcrafted in Jodhpur, India. From coffee tables and sideboards to bespoke pieces for retail and wholesale buyers.",
   alternates: {
     canonical: "/products",
+  },
+  openGraph: {
+    title: "Handcrafted Wooden Furniture Collection | Unique Timber & Handicraft Jodhpur",
+    description:
+      "Explore our complete catalogue of solid wood furniture handcrafted in Jodhpur, India. Available for wholesale and custom B2B enquiries.",
+    url: "https://uniquehandicrafts.in/products",
+    siteName: "Unique Timber & Handicraft",
+    images: [
+      {
+        url: "https://i.postimg.cc/Vs46MpNq/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Unique Timber & Handicraft Furniture Collection",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Handcrafted Wooden Furniture Collection | Unique Timber & Handicraft Jodhpur",
+    description:
+      "Explore our complete catalogue of solid wood furniture handcrafted in Jodhpur, India.",
+    images: ["https://i.postimg.cc/Vs46MpNq/logo.png"],
   },
 };
 export default async function ProductsPage({
@@ -103,7 +128,7 @@ export default async function ProductsPage({
               {categories.map((cat) => (
                 <li key={cat.id}>
                   <Link
-                    href={`/products?category=${cat.id}`}
+                    href={`/collections/${cat.slug}`}
                     className={category === cat.id ? styles.active : ""}
                   >
                     {cat.name}

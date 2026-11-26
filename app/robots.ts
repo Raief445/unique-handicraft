@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin/', '/api/', '/login', '/enquiry/success'],
+      disallow: ['/admin/', '/api/', '/login', '/enquiry/success', '/track-enquiry', '/enquiry-cart'],
     },
     sitemap: 'https://uniquehandicrafts.in/sitemap.xml',
   }

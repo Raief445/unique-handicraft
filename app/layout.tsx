@@ -7,16 +7,16 @@ import AuthProvider from "@/components/AuthProvider";
 export const metadata: Metadata = {
   metadataBase: new URL("https://uniquehandicrafts.in"),
   title: {
-    default: "Unique Timber & Handicraft | Furniture & Handicrafts Jodhpur",
+    default: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
     template: "%s | Unique Timber & Handicraft",
   },
-  description: "Jodhpur-based furniture and handicraft manufacturing since 2015. Providing premium handcrafted furniture, wholesale supply, and custom manufacturing.",
+  description: "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India. Enquire about products and custom requirements.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Unique Timber & Handicraft | Furniture & Handicrafts Jodhpur",
-    description: "Jodhpur-based furniture and handicraft manufacturing since 2015. Premium handcrafted furniture, wholesale supply, and custom manufacturing.",
+    title: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+    description: "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India. Enquire about products and custom requirements.",
     url: "https://uniquehandicrafts.in",
     siteName: "Unique Timber & Handicraft",
     images: [
@@ -24,16 +24,16 @@ export const metadata: Metadata = {
         url: "https://i.postimg.cc/Vs46MpNq/logo.png",
         width: 1200,
         height: 630,
-        alt: "Unique Timber & Handicraft",
+        alt: "Unique Timber & Handicraft - Furniture Manufacturer in Jodhpur",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Unique Timber & Handicraft",
-    description: "Jodhpur-based premium handcrafted furniture and wholesale supply.",
+    title: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+    description: "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India.",
     images: ["https://i.postimg.cc/Vs46MpNq/logo.png"],
   },
 };
@@ -60,6 +60,39 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${serifFont.variable} ${sansFont.variable}`}>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": ["Organization", "LocalBusiness"],
+              "@id": "https://uniquehandicrafts.in/#organization",
+              name: "Unique Timber & Handicraft",
+              url: "https://uniquehandicrafts.in",
+              logo: "https://i.postimg.cc/Vs46MpNq/logo.png",
+              image: "https://i.postimg.cc/Vs46MpNq/logo.png",
+              description: "Jodhpur-based manufacturer of handcrafted wooden furniture, solid wood collections, and custom timber fabrication.",
+              email: "uniquetimberhandicraftjodhpur@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                addressLocality: "Jodhpur",
+                addressRegion: "Rajasthan",
+                addressCountry: "IN",
+              },
+              areaServed: [
+                {
+                  "@type": "AdministrativeArea",
+                  name: "Jodhpur",
+                },
+                {
+                  "@type": "Country",
+                  name: "India",
+                },
+              ],
+              priceRange: "₹₹₹",
+            }),
+          }}
+        />
         <Script
           id="google-tag-manager"
           strategy="afterInteractive"

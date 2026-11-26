@@ -102,7 +102,7 @@ export default function ProductGallery({ mainImage, productName, material, galle
             <Image
               key={img.id}
               src={img.imageUrl}
-              alt={`${productName} thumbnail ${index + 1}`}
+              alt={`${productName}${material ? ` in ${material}` : ""} — handcrafted furniture detail thumbnail ${index + 1}`}
               width={80}
               height={80}
               className={`${styles.thumb} ${currentIndex === index ? styles.activeThumb : ""}`}
@@ -132,7 +132,7 @@ export default function ProductGallery({ mainImage, productName, material, galle
         <Image 
           key={allImages[currentIndex].id}
           src={allImages[currentIndex].imageUrl} 
-          alt={productName} 
+          alt={`${productName} — handcrafted solid wood furniture by Unique Timber & Handicraft Jodhpur`} 
           fill 
           sizes="(max-width: 1024px) 100vw, 50vw"
           priority={true}

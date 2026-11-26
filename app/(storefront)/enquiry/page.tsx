@@ -223,7 +223,11 @@ export default function EnquiryPage() {
 
       if (res.ok && data?.enquiryNumber) {
         clearCart();
-        router.push(`/enquiry/success?number=${data.enquiryNumber}`);
+        const market =
+          (formData.country || "").trim().toLowerCase() === "india"
+            ? "domestic"
+            : "international";
+        router.push(`/enquiry/success?number=${encodeURIComponent(data.enquiryNumber)}&market=${market}`);
       } else {
         setErrors({ submit: data?.error || "Something went wrong. Please try again." });
       }
@@ -250,7 +254,7 @@ export default function EnquiryPage() {
     <div className={`container ${styles.wrapper}`}>
       <div className={styles.pageHeader}>
         <h1>Submit Your Enquiry</h1>
-        <p>Fill in your details below. Our team will review your requirements and contact you.</p>
+        <p>Fill in your details below. Our team in Jodhpur will review your requirements and provide tailored quotation details for domestic trade or international sourcing.</p>
       </div>
 
       <div className={styles.layout}>
@@ -317,7 +321,7 @@ export default function EnquiryPage() {
                   type="tel"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 98765 43210 (or include country code)"
                   className={errors.phone ? styles.inputError : ""}
                 />
                 {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
@@ -332,7 +336,7 @@ export default function EnquiryPage() {
                   required
                   value={formData.location}
                   onChange={handleChange}
-                  placeholder="City, State"
+                  placeholder="City, State / Region"
                   className={errors.location ? styles.inputError : ""}
                 />
                 {errors.location && <span className={styles.errorText}>{errors.location}</span>}
@@ -347,7 +351,7 @@ export default function EnquiryPage() {
                   required
                   value={formData.country}
                   onChange={handleChange}
-                  placeholder="India"
+                  placeholder="e.g. India, United Kingdom, USA, UAE"
                   className={errors.country ? styles.inputError : ""}
                 />
                 {errors.country && <span className={styles.errorText}>{errors.country}</span>}

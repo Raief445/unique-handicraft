@@ -8,7 +8,7 @@ export default function Footer() {
         <div className={styles.footerBrand}>
           <h3>The Heritage of Jodhpur. Handcrafted for the World.</h3>
           <p>Unique Timber & Handicraft</p>
-          <p>Working Since 2015</p>
+          <p>Solid Wood Furniture & Handicrafts</p>
           <a href="mailto:uniquetimberhandicraftjodhpur@gmail.com" className={styles.footerEmail}>
             uniquetimberhandicraftjodhpur@gmail.com
           </a>
@@ -16,20 +16,24 @@ export default function Footer() {
         
         <div className={styles.footerLinks}>
           <div className={styles.linkColumn}>
-            <h4>Company</h4>
+            <h4>Collections</h4>
             <ul>
-              <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/contact">Contact</Link></li>
-              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link href="/collections/coffee-tables">Coffee Tables</Link></li>
+              <li><Link href="/collections/side-tables">Side Tables</Link></li>
+              <li><Link href="/collections/round-tables">Round Tables</Link></li>
+              <li><Link href="/collections/sideboards">Sideboards</Link></li>
+              <li><Link href="/collections/trunks">Storage Trunks</Link></li>
             </ul>
           </div>
           <div className={styles.linkColumn}>
-            <h4>Services</h4>
+            <h4>Company</h4>
             <ul>
-              <li><Link href="/products">Products</Link></li>
-              <li><Link href="/capabilities">Wholesale & Export</Link></li>
+              <li><Link href="/about">About Us</Link></li>
+              <li><Link href="/capabilities">Capabilities</Link></li>
               <li><Link href="/custom-manufacturing">Custom Manufacturing</Link></li>
-              <li><Link href="/track-enquiry">Track Enquiry</Link></li>
+              <li><Link href="/international-b2b-furniture-enquiries">International Sourcing</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/privacy-policy">Privacy Policy</Link></li>
             </ul>
           </div>
         </div>

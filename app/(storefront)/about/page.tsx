@@ -4,10 +4,35 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | Unique Timber & Handicraft",
-  description: "Learn about Unique Timber & Handicraft, a Jodhpur-based handcrafted furniture manufacturer and wholesale handicraft supplier working since 2015.",
+  title: "About Us | Jodhpur Furniture Manufacturer",
+  description:
+    "Learn about Unique Timber & Handicraft, a Jodhpur-based solid wood furniture manufacturer and wholesale supplier specializing in handcrafted residential, hospitality, and commercial pieces across India.",
   alternates: {
     canonical: "/about",
+  },
+  openGraph: {
+    title: "About Us | Jodhpur Furniture Manufacturer",
+    description:
+      "Learn about Unique Timber & Handicraft, a Jodhpur-based solid wood furniture manufacturer and wholesale supplier specializing in handcrafted residential, hospitality, and commercial pieces across India.",
+    url: "https://uniquehandicrafts.in/about",
+    siteName: "Unique Timber & Handicraft",
+    images: [
+      {
+        url: "https://i.postimg.cc/Vs46MpNq/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "About Unique Timber & Handicraft - Jodhpur Furniture Manufacturer",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Jodhpur Furniture Manufacturer",
+    description:
+      "Learn about Unique Timber & Handicraft, a Jodhpur-based solid wood furniture manufacturer and wholesale supplier.",
+    images: ["https://i.postimg.cc/Vs46MpNq/logo.png"],
   },
 };
 
@@ -18,11 +43,11 @@ export default function AboutPage() {
       <div className={styles.hero}>
         <div className={`container ${styles.heroContent}`}>
           <div className={styles.eyebrow}>ABOUT UNIQUE TIMBER & HANDICRAFT</div>
-          <h1>Rooted in Jodhpur.<br />Made for the world.</h1>
+          <h1>Rooted in Jodhpur.<br />Crafted for India.</h1>
           <div className={styles.heroFacts}>
             <p>Jodhpur, Rajasthan, India</p>
             <span className={styles.dot}>&middot;</span>
-            <p>Working Since 2015</p>
+            <p>Handcrafted Solid Wood Workshop</p>
           </div>
         </div>
       </div>
@@ -38,34 +63,34 @@ export default function AboutPage() {
             <div className={styles.editorialContent}>
               <div className={styles.narrowText}>
                 <p>
-                  Unique Timber & Handicraft was established in 2015 in Jodhpur, Rajasthan — a city
-                  historically renowned for its exceptional woodcraft and artisanal traditions.
+                  Unique Timber & Handicraft operates from Jodhpur, Rajasthan — a city
+                  renowned across India and globally for its exceptional woodcraft and artisanal traditions.
                 </p>
                 <p>
-                  Our company was founded with a clear purpose: to bring the quality of
-                  Jodhpur's handcrafted furniture and decor to homes and spaces
-                  across India and beyond.
+                  Our company was founded with a dedicated purpose: to bring the authentic quality of
+                  Jodhpur&apos;s handcrafted solid wood furniture and decor to homes, retail spaces,
+                  and commercial projects across India.
                 </p>
                 <p>
-                  As a dedicated furniture and handicraft supplier, we partner with <Link href="/products" style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>wholesale buyers</Link> and <Link href="/custom-manufacturing" style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>B2B clients</Link> to produce beautiful pieces that meet the highest expectations of quality and design.
+                  As a direct manufacturer and supplier, we partner with <Link href="/products" style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>retailers and wholesalers</Link>, interior designers, and <Link href="/custom-manufacturing" style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}>commercial B2B clients</Link> to produce furniture that meets the highest standards of structural integrity and aesthetic character.
                 </p>
               </div>
               <div className={styles.editorialStats}>
                 <div className={styles.statItem}>
-                  <strong>2015</strong>
-                  <span>Established</span>
+                  <strong>Solid Wood</strong>
+                  <span>Seasoned Hardwoods</span>
                 </div>
                 <div className={styles.statItem}>
                   <strong>Jodhpur</strong>
                   <span>Rajasthan, India</span>
                 </div>
                 <div className={styles.statItem}>
-                  <strong>Premium</strong>
-                  <span>Quality</span>
+                  <strong>Bespoke</strong>
+                  <span>Custom Fabrication</span>
                 </div>
                 <div className={styles.statItem}>
-                  <strong>Handcrafted</strong>
-                  <span>Furniture</span>
+                  <strong>Pan-India</strong>
+                  <span>Direct Workshop Supply</span>
                 </div>
               </div>
             </div>
@@ -148,13 +173,13 @@ export default function AboutPage() {
           </div>
           <div className={styles.editorialList}>
             {[
-              { name: "Coffee Tables", link: "/products" },
-              { name: "Side Tables", link: "/products" },
-              { name: "Round Tables", link: "/products" },
-              { name: "Trunks", link: "/products" },
-              { name: "Sideboards", link: "/products" },
-              { name: "Stools", link: "/products" },
-              { name: "Mirror Frames", link: "/products" },
+              { name: "Coffee Tables", link: "/collections/coffee-tables" },
+              { name: "Side Tables", link: "/collections/side-tables" },
+              { name: "Round Tables", link: "/collections/round-tables" },
+              { name: "Sideboards", link: "/collections/sideboards" },
+              { name: "Storage Trunks", link: "/collections/trunks" },
+              { name: "Wooden Stools", link: "/collections/stools" },
+              { name: "Carved Mirror Frames", link: "/collections/mirror-frames" },
             ].map((category) => (
               <Link key={category.name} href={category.link} className={styles.listItem}>
                 <span>{category.name}</span>

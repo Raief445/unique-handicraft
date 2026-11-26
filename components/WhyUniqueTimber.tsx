@@ -23,8 +23,8 @@ export default function WhyUniqueTimber() {
     },
     {
       id: "04",
-      title: "Export Ready",
-      description: "Professional packaging and meticulous process management ensuring safe, efficient international container loading."
+      title: "Pan-India Dispatch",
+      description: "Pan-India delivery across all 28 Indian states. Protective wooden crating can be arranged for selected projects, subject to product specifications and individual confirmation."
     }
   ];
 

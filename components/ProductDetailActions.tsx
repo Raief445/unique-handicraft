@@ -54,7 +54,8 @@ export default function ProductDetailActions({ product }: { product: any }) {
         </p>
       )}
       <div className={styles.reassurance}>
-        <p>Single-piece and bulk enquiries welcome.</p>
+        <p>Single-piece orders and bulk trade enquiries welcome.</p>
+        <p>Direct workshop fabrication in Jodhpur — domestic & international sourcing enquiries welcome.</p>
         <p>Personalised quotation with finish & delivery details shared after enquiry.</p>
       </div>
     </div>

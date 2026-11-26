@@ -1,15 +1,27 @@
 import Link from "next/link";
 import styles from "./page.module.css";
+import EnquiryConversionTracker from "@/components/EnquiryConversionTracker";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Enquiry Submitted | Unique Timber & Handicraft",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default function EnquirySuccessPage({
   searchParams,
 }: {
-  searchParams: { number?: string };
+  searchParams: { number?: string; market?: string };
 }) {
-  const { number } = searchParams;
+  const { number, market } = searchParams;
+  const validatedMarket = market === "international" ? "international" : "domestic";
 
   return (
     <div className={`container ${styles.wrapper}`}>
+      <EnquiryConversionTracker enquiryNumber={number} market={validatedMarket} />
       <div className={styles.card}>
         <div className={styles.icon}>✓</div>
         <h1>Thank You for Your Enquiry</h1>

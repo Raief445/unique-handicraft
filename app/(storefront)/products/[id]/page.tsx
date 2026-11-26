@@ -42,16 +42,18 @@ export async function generateMetadata({
   const categoryName = product.category?.name || "Handcrafted Furniture";
   const materialText = product.material ? ` in ${product.material}` : "";
   
-  const titleText = product.seoTitle?.trim() || `${product.name}${materialText} | ${categoryName}`;
+  const titleText =
+    product.seoTitle?.trim() ||
+    `${product.name} | Solid Wood ${categoryName} Jodhpur`;
   const description =
     product.seoDescription?.trim() ||
     product.shortDescription?.trim() ||
-    `Premium handcrafted ${categoryName.toLowerCase()} — ${product.name}. Handcrafted from ${product.material || "solid wood"} by Unique Timber & Handicraft in Jodhpur. Request a bespoke quotation.`;
+    `${product.name} (Code: ${product.productCode}) handcrafted from ${product.material || "solid wood"} by Unique Timber & Handicraft in Jodhpur. Available for bespoke dimensions, wholesale, and trade project enquiries.`;
 
   // If titleText already contains brand suffix or "|", use { absolute: titleText } so Next.js doesn't double-suffix
   const titleMeta = titleText.includes("|")
     ? { absolute: titleText }
-    : titleText;
+    : `${titleText} | Unique Timber & Handicraft`;
 
   const fullOgTitle = titleText.includes("|")
     ? titleText
@@ -135,6 +137,10 @@ export default async function ProductDetailPage({
   // Fetch curated and attribute-matched architectural companions
   const completeTheLookItems = await getCompleteTheLookRecommendations(product, 3);
 
+  const categorySlug = product.category?.slug || "coffee-tables";
+  const categoryUrl = `${SITE_ORIGIN}/collections/${categorySlug}`;
+  const productUrl = `${SITE_ORIGIN}/products/${product.id}`;
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -148,23 +154,79 @@ export default async function ProductDetailPage({
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Products",
+        "name": "Collections",
         "item": `${SITE_ORIGIN}/products`,
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": product.category.name,
-        "item": `${SITE_ORIGIN}/products?category=${product.categoryId}`,
+        "item": categoryUrl,
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": product.name,
-        "item": `${SITE_ORIGIN}/products/${product.id}`,
+        "item": productUrl,
       },
     ],
   };
+
+  const allProductImages = product.images.map((img) => toAbsoluteUrl(img.imageUrl));
+
+  const productSchema: any = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    sku: product.productCode,
+    mpn: product.productCode,
+    image: allProductImages.length > 0 ? allProductImages : [toAbsoluteUrl(mainImage)],
+    description:
+      product.description ||
+      product.shortDescription ||
+      `${product.name} handcrafted from ${product.material || "solid wood"} by Unique Timber & Handicraft in Jodhpur, Rajasthan.`,
+    brand: {
+      "@type": "Brand",
+      name: "Unique Timber & Handicraft",
+    },
+    manufacturer: {
+      "@type": "Organization",
+      name: "Unique Timber & Handicraft",
+      url: SITE_ORIGIN,
+    },
+    category: product.category.name,
+  };
+
+  if (product.material) {
+    productSchema.material = product.material;
+  }
+
+  if (product.length && product.width && product.height) {
+    const unitCode = product.dimensionUnit === "cm" ? "CMT" : product.dimensionUnit;
+    productSchema.depth = {
+      "@type": "QuantitativeValue",
+      value: product.length,
+      unitCode,
+    };
+    productSchema.width = {
+      "@type": "QuantitativeValue",
+      value: product.width,
+      unitCode,
+    };
+    productSchema.height = {
+      "@type": "QuantitativeValue",
+      value: product.height,
+      unitCode,
+    };
+  }
+
+  if (product.weight) {
+    productSchema.weight = {
+      "@type": "QuantitativeValue",
+      value: product.weight,
+      unitCode: product.weightUnit === "kg" ? "KGM" : product.weightUnit,
+    };
+  }
 
   return (
     <div className={`container ${styles.wrapper}`}>
@@ -172,12 +234,16 @@ export default async function ProductDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <nav className={styles.breadcrumb}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
+      <nav className={styles.breadcrumb} aria-label="Breadcrumb">
         <Link href="/">Home</Link>
         <span>/</span>
-        <Link href="/products">Products</Link>
+        <Link href="/products">Collections</Link>
         <span>/</span>
-        <Link href={`/products?category=${product.categoryId}`}>{product.category.name}</Link>
+        <Link href={`/collections/${categorySlug}`}>{product.category.name}</Link>
         <span>/</span>
         <span>{product.name}</span>
       </nav>
@@ -193,7 +259,11 @@ export default async function ProductDetailPage({
 
         {/* Right - Info */}
         <div className={styles.info}>
-          <p className={styles.categoryLabel}>{product.category.name}</p>
+          <p className={styles.categoryLabel}>
+            <Link href={`/collections/${categorySlug}`} style={{ color: "inherit", textDecoration: "none" }}>
+              {product.category.name}
+            </Link>
+          </p>
           <h1 className={styles.productName}>{product.name}</h1>
           <p className={styles.productCode}>Product Code: {product.productCode}</p>
 
@@ -243,6 +313,10 @@ export default async function ProductDetailPage({
                 <tr>
                   <td>Customization</td>
                   <td>{product.customizationAvailable ? "Available" : "Contact Us"}</td>
+                </tr>
+                <tr>
+                  <td>Trade Sourcing</td>
+                  <td>Direct workshop supply; domestic & international sourcing enquiries welcome</td>
                 </tr>
               </tbody>
             </table>

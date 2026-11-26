@@ -9,6 +9,40 @@ import ManufacturingProcess from "@/components/ManufacturingProcess";
 import GlobalB2b from "@/components/GlobalB2b";
 import styles from "./page.module.css";
 import { ArrowRight } from "lucide-react";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+  description:
+    "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India. Enquire about products and custom requirements.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+    description:
+      "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India. Enquire about products and custom requirements.",
+    url: "https://uniquehandicrafts.in",
+    siteName: "Unique Timber & Handicraft",
+    images: [
+      {
+        url: "https://i.postimg.cc/Vs46MpNq/logo.png",
+        width: 1200,
+        height: 630,
+        alt: "Unique Timber & Handicraft - Furniture Manufacturer in Jodhpur",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Furniture Manufacturer in Jodhpur | Unique Timber & Handicraft",
+    description:
+      "Explore wooden furniture and handcrafted pieces from Unique Timber & Handicraft, a Jodhpur-based manufacturer serving buyers across India.",
+    images: ["https://i.postimg.cc/Vs46MpNq/logo.png"],
+  },
+};
 
 // Cache the page and revalidate every 60 seconds (ISR) for instant loading
 export const revalidate = 60;
@@ -68,7 +102,7 @@ export default async function Home() {
     <div>
       <section className={styles.hero}>
         <div className={styles.heroBackground}>
-          <Image src={mainHeroImage} alt="Unique Timber & Handicraft" fill priority sizes="100vw" className={styles.heroImgFitted} />
+          <Image src={mainHeroImage} alt="Handcrafted solid wood furniture manufactured by Unique Timber & Handicraft in Jodhpur, Rajasthan" fill priority sizes="100vw" className={styles.heroImgFitted} />
         </div>
         <div className={`container ${styles.heroContent}`}>
           <ScrollReveal direction="up" delay={0}>
@@ -79,7 +113,7 @@ export default async function Home() {
             <div className={styles.heroTags}>
               <span>Jodhpur, Rajasthan</span>
               <span>·</span>
-              <span>Working Since 2015</span>
+              <span>Solid Wood Manufacturing</span>
             </div>
           </ScrollReveal>
 
@@ -101,7 +135,7 @@ export default async function Home() {
           <ScrollReveal direction="up" className={styles.aboutSnippetText}>
             <h2>Your Trusted Partner in Premium Furniture Manufacturing.</h2>
             <p>
-              Unique Timber & Handicraft is a Jodhpur-based furniture manufacturing business operating since 2015. As a dedicated furniture and handicraft supplier serving wholesale and B2B requirements, we specialize in providing exceptional, handcrafted solid wood products tailored for commercial spaces and global distribution. Our master artisans combine traditional Rajasthani craftsmanship with modern durability to build long-lasting partnerships worldwide.
+              Unique Timber & Handicraft is a Jodhpur-based furniture manufacturing workshop specializing in solid wood furniture and handcrafted architectural pieces. As a dedicated manufacturer and supplier serving wholesale, commercial, and custom B2B requirements across India, we produce durable, handcrafted solid wood pieces designed for retail collections, hospitality interiors, and residential spaces. Our artisans combine traditional Jodhpur woodworking techniques with precision joinery to create pieces built to endure.
             </p>
           </ScrollReveal>
         </div>
@@ -120,11 +154,11 @@ export default async function Home() {
                 const isWide = cat.name === 'Trunks' || cat.name === 'Sideboards';
                 return (
                   <ScrollReveal key={cat.id} delay={index * 100} direction="up" className={isWide ? styles.wideCategoryItem : styles.categoryItem}>
-                    <Link href={`/products?category=${cat.id}`} className={styles.categoryCard}>
+                    <Link href={`/collections/${cat.slug}`} className={styles.categoryCard}>
                       <div className={styles.catImageWrapper}>
                         <Image
                           src={cat.image || fallbackSvg}
-                          alt={cat.name}
+                          alt={`${cat.name} — Solid Wood Furniture by Unique Timber & Handicraft Jodhpur`}
                           fill
                           sizes={isWide ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"}
                           className={styles.catImgFitted}

@@ -101,10 +101,10 @@ export default function PremiumStats() {
   }, []);
 
   const stats = [
-    { endValue: 10, suffix: '+', label: 'Years of Experience' },
-    { endValue: 25, suffix: '+', label: 'International Clients' },
-    { endValue: 15, suffix: '+', label: 'Countries Served' },
-    { endValue: 100, suffix: '+', label: 'Skilled Artisans' },
+    { endValue: 100, suffix: '%', label: 'Solid Seasoned Timber' },
+    { endValue: 100, suffix: '%', label: 'Handcrafted in Jodhpur' },
+    { endValue: 100, suffix: '%', label: 'Made-to-Order Customization' },
+    { endValue: 28, suffix: ' States', label: 'Pan-India Delivery Across All 28 States' },
   ];
 
   return (

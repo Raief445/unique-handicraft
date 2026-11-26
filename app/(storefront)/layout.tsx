@@ -9,7 +9,7 @@ const getCachedCategories = unstable_cache(
   async () => {
     return await prisma.category.findMany({
       orderBy: { name: 'asc' },
-      select: { id: true, name: true }
+      select: { id: true, name: true, slug: true }
     });
   },
   ['layout-categories'],

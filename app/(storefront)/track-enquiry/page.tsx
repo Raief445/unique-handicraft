@@ -33,6 +33,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/track-enquiry",
   },
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export const dynamic = "force-dynamic";
