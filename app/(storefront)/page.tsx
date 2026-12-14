@@ -10,6 +10,7 @@ import GlobalB2b from "@/components/GlobalB2b";
 import styles from "./page.module.css";
 import { ArrowRight } from "lucide-react";
 import { Metadata } from "next";
+import { getCollectionBySlug } from "@/lib/collections";
 
 export const metadata: Metadata = {
   title: {
@@ -154,9 +155,10 @@ export default async function Home() {
             <div className={styles.categoriesGrid}>
               {categories.map((cat, index) => {
                 const isWide = cat.name === 'Trunks' || cat.name === 'Sideboards';
+                const collectionSlug = getCollectionBySlug(cat.slug)?.primarySlug || cat.slug;
                 return (
                   <ScrollReveal key={cat.id} delay={index * 100} direction="up" className={isWide ? styles.wideCategoryItem : styles.categoryItem}>
-                    <Link href={`/collections/${cat.slug}`} className={styles.categoryCard}>
+                    <Link href={`/collections/${collectionSlug}`} className={styles.categoryCard}>
                       <div className={styles.catImageWrapper}>
                         <Image
                           src={cat.image || fallbackSvg}

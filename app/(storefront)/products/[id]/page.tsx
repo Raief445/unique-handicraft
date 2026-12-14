@@ -3,6 +3,7 @@ import ProductDetailActions from "@/components/ProductDetailActions";
 import ProductGallery from "@/components/ProductGallery";
 import ProductCard from "@/components/ProductCard";
 import { getCompleteTheLookRecommendations } from "@/lib/recommendations";
+import { getCollectionBySlug } from "@/lib/collections";
 import styles from "./product.module.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -137,7 +138,8 @@ export default async function ProductDetailPage({
   // Fetch curated and attribute-matched architectural companions
   const completeTheLookItems = await getCompleteTheLookRecommendations(product, 3);
 
-  const categorySlug = product.category?.slug || "coffee-tables";
+  const rawCategorySlug = product.category?.slug || "coffee-tables";
+  const categorySlug = getCollectionBySlug(rawCategorySlug)?.primarySlug || rawCategorySlug;
   const categoryUrl = `${SITE_ORIGIN}/collections/${categorySlug}`;
   const productUrl = `${SITE_ORIGIN}/products/${product.id}`;
 

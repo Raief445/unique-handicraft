@@ -123,7 +123,7 @@ export default function CustomManufacturingPage() {
               Looking for a reliable <strong>custom furniture manufacturer in India</strong>? Unique Timber & Handicraft operates a fully equipped woodworking workshop in Jodhpur, Rajasthan. We partner with interior designers, architects, retail brands, and commercial buyers across India to turn technical drawings and design concepts into enduring solid wood furniture.
             </p>
             <p>
-              Whether you need to adapt existing designs from our <Link href="/collections/coffee-tables" style={{ textDecoration: "underline", color: "var(--color-primary)" }}>Coffee Tables</Link> and <Link href="/collections/sideboards" style={{ textDecoration: "underline", color: "var(--color-primary)" }}>Sideboards</Link> collections, or require complete ground-up <strong>custom timber fabrication</strong> from architectural blueprints, our skilled craftsmen deliver precision joinery and genuine material authenticity.
+              Whether you need to adapt existing designs from our <Link href="/collections/wooden-coffee-tables" style={{ textDecoration: "underline", color: "var(--color-primary)" }}>Coffee Tables</Link> and <Link href="/collections/sideboards" style={{ textDecoration: "underline", color: "var(--color-primary)" }}>Sideboards</Link> collections, or require complete ground-up <strong>custom timber fabrication</strong> from architectural blueprints, our skilled craftsmen deliver precision joinery and genuine material authenticity.
             </p>
           </div>
         </section>

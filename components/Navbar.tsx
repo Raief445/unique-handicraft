@@ -8,6 +8,13 @@ import { Search, ShoppingBag, ChevronDown, Menu, X } from "lucide-react";
 import { useEnquiryCart } from "./EnquiryCartContext";
 import styles from "./Navbar.module.css";
 import { useState } from "react";
+import { getCollectionBySlug } from "@/lib/collections";
+
+function getCategoryHref(cat: { id: string; slug?: string }): string {
+  if (!cat.slug) return `/products?category=${cat.id}`;
+  const canonicalSlug = getCollectionBySlug(cat.slug)?.primarySlug || cat.slug;
+  return `/collections/${canonicalSlug}`;
+}
 
 export default function Navbar({ categories = [] }: { categories?: { id: string, name: string, slug?: string }[] }) {
   const { data: session } = useSession();
@@ -39,7 +46,7 @@ export default function Navbar({ categories = [] }: { categories?: { id: string,
               <div className={styles.dropdownMenu}>
                 <Link href="/products" className={styles.dropdownItem}>All Products</Link>
                 {categories.map(cat => (
-                  <Link key={cat.id} href={cat.slug ? `/collections/${cat.slug}` : `/products?category=${cat.id}`} className={styles.dropdownItem}>
+                  <Link key={cat.id} href={getCategoryHref(cat)} className={styles.dropdownItem}>
                     {cat.name}
                   </Link>
                 ))}
@@ -77,7 +84,7 @@ export default function Navbar({ categories = [] }: { categories?: { id: string,
               <div className={styles.mobileDropdownList}>
                 <Link href="/products" onClick={() => setMobileMenuOpen(false)}>All Products</Link>
                 {categories.map(cat => (
-                  <Link key={cat.id} href={cat.slug ? `/collections/${cat.slug}` : `/products?category=${cat.id}`} onClick={() => setMobileMenuOpen(false)}>
+                  <Link key={cat.id} href={getCategoryHref(cat)} onClick={() => setMobileMenuOpen(false)}>
                     - {cat.name}
                   </Link>
                 ))}

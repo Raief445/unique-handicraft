@@ -18,8 +18,8 @@ export default function Footer() {
           <div className={styles.linkColumn}>
             <h4>Collections</h4>
             <ul>
-              <li><Link href="/collections/coffee-tables">Coffee Tables</Link></li>
-              <li><Link href="/collections/side-tables">Side Tables</Link></li>
+              <li><Link href="/collections/wooden-coffee-tables">Coffee Tables</Link></li>
+              <li><Link href="/collections/wooden-side-tables">Side Tables</Link></li>
               <li><Link href="/collections/round-tables">Round Tables</Link></li>
               <li><Link href="/collections/sideboards">Sideboards</Link></li>
               <li><Link href="/collections/trunks">Storage Trunks</Link></li>

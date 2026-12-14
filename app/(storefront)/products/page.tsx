@@ -3,6 +3,7 @@ import ProductCard from "@/components/ProductCard";
 import styles from "./products.module.css";
 import Link from "next/link";
 import { Metadata } from "next";
+import { getCollectionBySlug } from "@/lib/collections";
 
 export const metadata: Metadata = {
   title: {
@@ -127,16 +128,19 @@ export default async function ProductsPage({
                   All Products
                 </Link>
               </li>
-              {categories.map((cat) => (
-                <li key={cat.id}>
-                  <Link
-                    href={`/collections/${cat.slug}`}
-                    className={category === cat.id ? styles.active : ""}
-                  >
-                    {cat.name}
-                  </Link>
-                </li>
-              ))}
+              {categories.map((cat) => {
+                const collectionSlug = getCollectionBySlug(cat.slug)?.primarySlug || cat.slug;
+                return (
+                  <li key={cat.id}>
+                    <Link
+                      href={`/collections/${collectionSlug}`}
+                      className={category === cat.id ? styles.active : ""}
+                    >
+                      {cat.name}
+                    </Link>
+                  </li>
+                );
+              })}
               <li style={{ marginTop: "1rem", borderTop: "1px solid var(--color-border)", paddingTop: "1rem" }}>
                 <Link href="/custom-manufacturing" style={{ fontWeight: 600, color: "var(--color-secondary)" }}>
                   Custom Manufacturing ↗

@@ -173,12 +173,12 @@ export default function AboutPage() {
           </div>
           <div className={styles.editorialList}>
             {[
-              { name: "Coffee Tables", link: "/collections/coffee-tables" },
-              { name: "Side Tables", link: "/collections/side-tables" },
+              { name: "Coffee Tables", link: "/collections/wooden-coffee-tables" },
+              { name: "Side Tables", link: "/collections/wooden-side-tables" },
               { name: "Round Tables", link: "/collections/round-tables" },
               { name: "Sideboards", link: "/collections/sideboards" },
               { name: "Storage Trunks", link: "/collections/trunks" },
-              { name: "Wooden Stools", link: "/collections/stools" },
+              { name: "Wooden Stools", link: "/collections/wooden-stools" },
               { name: "Carved Mirror Frames", link: "/collections/mirror-frames" },
             ].map((category) => (
               <Link key={category.name} href={category.link} className={styles.listItem}>
