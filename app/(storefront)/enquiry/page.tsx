@@ -269,7 +269,7 @@ export default function EnquiryPage() {
 
             <div className={styles.formGrid}>
               <div className={styles.fieldGroup}>
-                <label htmlFor="fullName">Full Name <span className={styles.req}>*</span></label>
+                <label htmlFor="fullName" className={styles.srOnly}>Full Name *</label>
                 <input
                   id="fullName"
                   name="fullName"
@@ -277,14 +277,14 @@ export default function EnquiryPage() {
                   required
                   value={formData.fullName}
                   onChange={handleChange}
-                  placeholder="Your full name"
+                  placeholder="Full Name *"
                   className={errors.fullName ? styles.inputError : ""}
                 />
                 {errors.fullName && <span className={styles.errorText}>{errors.fullName}</span>}
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="companyName">Company Name <span className={styles.req}>*</span></label>
+                <label htmlFor="companyName" className={styles.srOnly}>Company Name *</label>
                 <input
                   id="companyName"
                   name="companyName"
@@ -292,14 +292,14 @@ export default function EnquiryPage() {
                   required
                   value={formData.companyName}
                   onChange={handleChange}
-                  placeholder="Your company name"
+                  placeholder="Company Name *"
                   className={errors.companyName ? styles.inputError : ""}
                 />
                 {errors.companyName && <span className={styles.errorText}>{errors.companyName}</span>}
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="email">Email Address <span className={styles.req}>*</span></label>
+                <label htmlFor="email" className={styles.srOnly}>Email Address *</label>
                 <input
                   id="email"
                   name="email"
@@ -307,28 +307,28 @@ export default function EnquiryPage() {
                   required
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="email@example.com"
+                  placeholder="Email Address *"
                   className={errors.email ? styles.inputError : ""}
                 />
                 {errors.email && <span className={styles.errorText}>{errors.email}</span>}
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="phone">Phone Number (Optional)</label>
+                <label htmlFor="phone" className={styles.srOnly}>Phone Number (Optional)</label>
                 <input
                   id="phone"
                   name="phone"
                   type="tel"
                   value={formData.phone}
                   onChange={handleChange}
-                  placeholder="+91 98765 43210 (or include country code)"
+                  placeholder="Phone Number (Optional, with country code)"
                   className={errors.phone ? styles.inputError : ""}
                 />
                 {errors.phone && <span className={styles.errorText}>{errors.phone}</span>}
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="location">City / Location <span className={styles.req}>*</span></label>
+                <label htmlFor="location" className={styles.srOnly}>City / Location *</label>
                 <input
                   id="location"
                   name="location"
@@ -336,14 +336,14 @@ export default function EnquiryPage() {
                   required
                   value={formData.location}
                   onChange={handleChange}
-                  placeholder="City, State / Region"
+                  placeholder="City, State / Region *"
                   className={errors.location ? styles.inputError : ""}
                 />
                 {errors.location && <span className={styles.errorText}>{errors.location}</span>}
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="country">Country <span className={styles.req}>*</span></label>
+                <label htmlFor="country" className={styles.srOnly}>Country *</label>
                 <input
                   id="country"
                   name="country"
@@ -351,21 +351,21 @@ export default function EnquiryPage() {
                   required
                   value={formData.country}
                   onChange={handleChange}
-                  placeholder="e.g. India, United Kingdom, USA, UAE"
+                  placeholder="Country * (e.g. India, United Kingdom, USA, UAE)"
                   className={errors.country ? styles.inputError : ""}
                 />
                 {errors.country && <span className={styles.errorText}>{errors.country}</span>}
               </div>
 
               <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                <label htmlFor="designation">Designation / Job Title (Optional)</label>
+                <label htmlFor="designation" className={styles.srOnly}>Designation / Job Title (Optional)</label>
                 <input
                   id="designation"
                   name="designation"
                   type="text"
                   value={formData.designation}
                   onChange={handleChange}
-                  placeholder="e.g. Procurement Manager, Interior Designer"
+                  placeholder="Designation / Job Title (Optional)"
                 />
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function EnquiryPage() {
 
             <div className={styles.formGrid}>
               <div className={styles.fieldGroup}>
-                <label htmlFor="expectedQuantity">Expected Total Quantity</label>
+                <label htmlFor="expectedQuantity" className={styles.srOnly}>Expected Total Quantity (Optional)</label>
                 <input
                   id="expectedQuantity"
                   name="expectedQuantity"
@@ -385,12 +385,12 @@ export default function EnquiryPage() {
                   max={10000}
                   value={formData.expectedQuantity}
                   onChange={handleChange}
-                  placeholder="e.g. 100"
+                  placeholder="Expected Total Quantity (Optional, e.g. 100)"
                 />
               </div>
 
               <div className={styles.fieldGroup}>
-                <label htmlFor="deliveryDate">Required Delivery Date (Optional)</label>
+                <label htmlFor="deliveryDate" className={styles.subtleLabel}>Required Delivery Date (Optional)</label>
                 <input
                   id="deliveryDate"
                   name="deliveryDate"
@@ -401,32 +401,32 @@ export default function EnquiryPage() {
               </div>
 
               <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                <label htmlFor="customizationRequired">Customization Required?</label>
+                <label htmlFor="customizationRequired" className={styles.srOnly}>Customization Preference</label>
                 <select
                   id="customizationRequired"
                   name="customizationRequired"
                   value={formData.customizationRequired}
                   onChange={handleChange}
                 >
-                  <option value="no">No - Standard product</option>
-                  <option value="yes">Yes - I need customization</option>
+                  <option value="no">Standard design (No customization required)</option>
+                  <option value="yes">Bespoke dimensions, timber, or finish customization</option>
                 </select>
               </div>
 
               <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                <label htmlFor="message">Additional Requirements</label>
+                <label htmlFor="message" className={styles.srOnly}>Additional Requirements</label>
                 <textarea
                   id="message"
                   name="message"
-                  rows={6}
+                  rows={5}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Please describe your quantity requirements, preferred dimensions, finish, customization, delivery requirements or any other information."
+                  placeholder="Additional Requirements — Describe quantity specifications, timber or finish preferences, bespoke customization, delivery targets, or project details."
                 />
               </div>
 
               <div className={`${styles.fieldGroup} ${styles.fullWidth}`}>
-                <label htmlFor="file">Upload Reference Design / Image (Optional)</label>
+                <label htmlFor="file" className={styles.srOnly}>Upload Reference Design / Drawing (Optional)</label>
                 <div className={styles.fileUploadArea}>
                   <input
                     id="file"
@@ -437,7 +437,7 @@ export default function EnquiryPage() {
                   />
                   <div className={styles.fileLabel}>
                     <span style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: "center" }}>
-                      <Paperclip size={20} /> Click to upload or drag and drop
+                      <Paperclip size={20} /> Attach reference design, drawings or photos (Optional)
                     </span>
                     <small>JPG, PNG, WEBP, or PDF (photos automatically optimized for mobile upload)</small>
                     {optimizing && (
