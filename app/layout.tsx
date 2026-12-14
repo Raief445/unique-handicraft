@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
@@ -38,18 +38,22 @@ export const metadata: Metadata = {
   },
 };
 
-const serifFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const serifFont = localFont({
+  src: "./fonts/cormorant-garamond-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+const sansFont = localFont({
+  src: "./fonts/plus-jakarta-sans-latin.woff2",
+  weight: "300 700",
+  style: "normal",
   variable: "--font-sans",
   display: "swap",
+  adjustFontFallback: "Arial",
 });
 
 export default function RootLayout({
